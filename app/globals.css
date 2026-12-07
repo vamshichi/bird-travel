@@ -56,7 +56,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .header-phone { font-size: 12px; color: #56626c; }
 .header-cta { display: inline-flex; min-height: 39px; align-items: center; gap: 9px; background: var(--navy); padding: 0 15px; color: white; font-size: 11px; transition: background 180ms ease; }
 .header-cta:hover, .button-dark:hover { background: #29445c; }
-.menu-toggle { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--border); color: var(--navy); }
+.menu-toggle { width: 40px; height: 40px; place-items: center; border: 1px solid var(--border); color: var(--navy); }
+@media (max-width: 767px) { .menu-toggle { display: grid; } }
+
 .mobile-nav { border-top: 1px solid var(--border); padding: 10px 24px 18px; }
 .mobile-nav a { display: flex; min-height: 45px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); font-size: 13px; }
 
