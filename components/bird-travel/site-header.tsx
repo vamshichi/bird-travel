@@ -17,8 +17,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="header-inner mx-auto flex max-w-[1440px] items-center justify-between px-6 md:px-12 lg:px-20">
         <Link href="#top" className="brand" aria-label="Bird Travel home">
-          <span className="brand-mark" aria-hidden="true">b.</span>
-          <span className="brand-word">bird<span>travel</span></span>
+          <img className="brand-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Untitled%20design%20%2816%29-eFNriiSkz2gep2lff5YzXra5wEOqpm.png" alt="" />
         </Link>
         <nav className="desktop-nav hidden items-center gap-9 md:flex" aria-label="Main navigation">
           {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}

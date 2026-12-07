@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { MotionEffects } from './motion-effects'
 import Link from 'next/link'
 import {
   ArrowDown,
@@ -47,14 +48,18 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function Hero() {
   return (
     <section className="hero relative isolate overflow-hidden" aria-labelledby="hero-title">
-      <Image
-        src="/images/hero-coast.png"
-        alt="A sunlit Mediterranean coastline viewed from above"
-        fill
-        priority
-        sizes="100vw"
-        className="hero-image object-cover"
-      />
+      <video
+        className="hero-image hero-video absolute inset-0 size-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/images/hero-coast.png"
+        aria-hidden="true"
+      >
+        <source src="https://videos.pexels.com/video-files/2169880/2169880-hd_1920_1080_30fps.mp4" type="video/mp4" />
+      </video>
       <div className="hero-shade absolute inset-0" />
       <div className="hero-inner relative mx-auto flex min-h-[650px] max-w-[1440px] flex-col justify-center px-6 pb-20 pt-24 md:min-h-[750px] md:px-12 lg:px-20">
         <div className="max-w-3xl">
@@ -219,7 +224,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="mx-auto max-w-[1240px] px-6 py-10 md:px-12">
         <div className="flex flex-col gap-8 border-b border-white/15 pb-8 md:flex-row md:items-end md:justify-between">
-          <div><Link href="#top" className="brand brand-footer"><span className="brand-mark" aria-hidden="true">b.</span><span className="brand-word">bird<span>travel</span></span></Link><p className="mt-3 text-xs text-white/60">A more personal way to travel.</p></div>
+          <div><Link href="#top" className="brand brand-footer" aria-label="Bird Travel home"><img className="brand-logo brand-logo-footer" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Untitled%20design%20%2816%29-eFNriiSkz2gep2lff5YzXra5wEOqpm.png" alt="" /></Link><p className="mt-3 text-xs text-white/60">A more personal way to travel.</p></div>
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-white/75"><a href="#holidays">Selected holidays</a><a href="#business-class">Business class</a><a href="#about">Why Bird Travel</a><a href="#enquiry">Make an enquiry</a></nav>
         </div>
         <div className="flex flex-col gap-3 pt-6 text-[11px] leading-relaxed text-white/55 md:flex-row md:items-start md:justify-between">
@@ -237,6 +242,7 @@ export function BirdTravelHomepage() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <div id="top"><SiteHeader /></div>
+      <MotionEffects />
       <Hero />
       <TrustBar />
       <main id="main">

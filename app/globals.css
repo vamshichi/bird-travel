@@ -47,9 +47,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-header { position: relative; z-index: 20; background: var(--background); color: var(--navy); }
 .header-inner { min-height: 78px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--navy); }
-.brand-mark { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--navy); border-radius: 50%; font-family: var(--font-serif), serif; font-size: 23px; font-weight: 600; font-style: italic; line-height: 1; }
-.brand-word { font-size: 18px; font-weight: 600; letter-spacing: -0.055em; }
-.brand-word span { font-weight: 400; }
+.brand-logo { display: block; width: 116px; height: auto; }
+.brand-logo-footer { width: 108px; padding: 3px 6px; background: var(--background); }
 .desktop-nav { font-size: 12px; color: #465461; }
 .desktop-nav a, .site-footer nav a { transition: color 180ms ease; }
 .desktop-nav a:hover, .site-footer nav a:hover { color: var(--sand); }
@@ -64,7 +63,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .hero { min-height: 650px; background: var(--navy); color: white; }
 .hero-image { z-index: -2; }
+.hero-video { transform: scale(1.025); animation: cinematic-drift 28s ease-in-out infinite alternate; }
 .hero-shade { z-index: -1; background: linear-gradient(90deg, rgb(13 33 51 / 78%) 0%, rgb(13 33 51 / 43%) 54%, rgb(13 33 51 / 9%) 100%), linear-gradient(0deg, rgb(13 33 51 / 35%) 0%, transparent 30%); }
+.motion-reveal { opacity: 0; transform: translateY(26px); transition: opacity 850ms cubic-bezier(.2,.7,.2,1), transform 850ms cubic-bezier(.2,.7,.2,1); }
+.motion-reveal.motion-visible { opacity: 1; transform: translateY(0); }
+.hero.motion-reveal { transform: none; }
+.hero.motion-reveal .hero-inner > div { opacity: 0; transform: translateY(24px); transition: opacity 1000ms ease 180ms, transform 1000ms cubic-bezier(.2,.7,.2,1) 180ms; }
+.hero.motion-reveal.motion-visible .hero-inner > div { opacity: 1; transform: translateY(0); }
+.holiday-card.motion-reveal:nth-child(2), .reason-item.motion-reveal:nth-child(2) { transition-delay: 120ms; }
+.holiday-card.motion-reveal:nth-child(3), .reason-item.motion-reveal:nth-child(3) { transition-delay: 240ms; }
+@keyframes cinematic-drift { from { transform: scale(1.025) translate3d(0, 0, 0); } to { transform: scale(1.09) translate3d(-1%, -1%, 0); } }
 .hero-inner { min-height: inherit; }
 .eyebrow { color: #9a7958; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; line-height: 1.5; }
 .hero .eyebrow { color: var(--sand); }
@@ -126,4 +134,5 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .motion-reveal { opacity: 1; transform: none; }
 }
