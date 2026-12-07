@@ -54,11 +54,10 @@ function Hero() {
         muted
         loop
         playsInline
-        preload="metadata"
-        poster="/images/hero-coast.png"
+        preload="auto"
         aria-hidden="true"
       >
-        <source src="https://videos.pexels.com/video-files/2169880/2169880-hd_1920_1080_30fps.mp4" type="video/mp4" />
+        <source src="https://videos.pexels.com/video-files/5941633/5941633-hd_1920_886_24fps.mp4" type="video/mp4" />
       </video>
       <div className="hero-shade absolute inset-0" />
       <div className="hero-inner relative mx-auto flex min-h-[650px] max-w-[1440px] flex-col justify-center px-6 pb-20 pt-24 md:min-h-[750px] md:px-12 lg:px-20">

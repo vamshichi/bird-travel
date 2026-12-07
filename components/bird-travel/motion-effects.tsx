@@ -5,15 +5,34 @@ import { useEffect } from 'react'
 export function MotionEffects() {
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>(
-      '#top, .hero, .trust-bar, main > section, .site-footer, .holiday-card, .reason-item, .business-photo, .business-copy, .review-note, .enquiry-form',
+      '.hero, .trust-bar, main > section, .site-footer, .holiday-card, .reason-item, .business-photo, .business-copy, .review-note, .enquiry-form',
     )
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll<HTMLVideoElement>('.hero-video').forEach((video) => video.pause())
+    const video = document.querySelector<HTMLVideoElement>('.hero-video')
+    const hero = video?.closest<HTMLElement>('.hero')
+    let videoFallback: number | undefined
+    const revealHeroText = () => {
+      hero?.classList.add('video-ready')
+      if (videoFallback) window.clearTimeout(videoFallback)
+    }
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reducedMotion) {
+      video?.pause()
+      revealHeroText()
       targets.forEach((target) => target.classList.add('motion-visible'))
       return
     }
 
+    if (video && hero) {
+      if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+        revealHeroText()
+      } else {
+        video.addEventListener('canplay', revealHeroText, { once: true })
+      }
+    }
+
+    videoFallback = window.setTimeout(revealHeroText, 5000)
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -31,7 +50,11 @@ export function MotionEffects() {
       observer.observe(target)
     })
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      if (videoFallback) window.clearTimeout(videoFallback)
+      video?.removeEventListener('canplay', revealHeroText)
+    }
   }, [])
 
   return null
