@@ -57,7 +57,7 @@ function Hero() {
         preload="auto"
         aria-hidden="true"
       >
-        <source src="https://videos.pexels.com/video-files/5941633/5941633-hd_1920_886_24fps.mp4" type="video/mp4" />
+        <source src="/video/herosection.mp4" type="video/mp4" />
       </video>
       <div className="hero-shade absolute inset-0" />
       <div className="hero-inner relative mx-auto flex min-h-[650px] max-w-[1440px] flex-col justify-center px-6 pb-20 pt-24 md:min-h-[750px] md:px-12 lg:px-20">
@@ -110,15 +110,42 @@ function TrustBar() {
 function Introduction() {
   return (
     <section id="introduction" className="section-pad bg-background">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-6 md:grid-cols-[0.8fr_1.2fr] md:items-end md:gap-20 md:px-12">
-        <div><Eyebrow>THE JOURNEY, YOUR WAY</Eyebrow><p className="intro-index mt-7">LONDON · WORLDWIDE</p></div>
-        <div>
-          <h2 className="section-title text-balance font-serif">Good travel begins <em>before</em> you leave.</h2>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            From a well-priced seat to a thoughtfully assembled escape, Bird Travel helps you find a route that feels right. Choose from discounted economy and business-class fares across more than 500 global airlines, or ask our team about selected holiday packages.
+      <div className="mx-auto grid max-w-[1240px] gap-10 px-6 md:grid-cols-[0.8fr_1.2fr] md:items-stretch md:gap-20 md:px-12">
+
+        {/* Left Image */}
+        <div className="flex flex-col">
+          <div className="flex-1 overflow-hidden rounded-sm">
+            <img
+              src="/images/introduction-travel.jpg"
+              alt="London travel experience"
+              className="h-full min-h-[420px] w-full object-cover object-left"
+            />
+          </div>
+
+          <p className="intro-index mt-5">
+            LONDON · WORLDWIDE
           </p>
-          <a className="text-link mt-7 inline-flex" href="#enquiry">Tell us where you&apos;d like to go <ArrowRight size={15} aria-hidden="true" /></a>
         </div>
+
+        {/* Right Content */}
+        <div className="flex flex-col justify-center">
+          <h2 className="section-title text-balance font-serif">
+            Good travel begins <em>before</em> you leave.
+          </h2>
+
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            From a well-priced seat to a thoughtfully assembled escape, Bird
+            Travel helps you find a route that feels right. Choose from
+            discounted economy and business-class fares across more than 500
+            global airlines, or ask our team about selected holiday packages.
+          </p>
+
+          <a className="text-link mt-7 inline-flex" href="#enquiry">
+            Tell us where you&apos;d like to go
+            <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+
       </div>
     </section>
   )

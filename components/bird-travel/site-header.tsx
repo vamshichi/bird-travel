@@ -25,7 +25,12 @@ export function SiteHeader() {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="header-inner mx-auto flex max-w-[1440px] items-center justify-between px-3 md:px-12 lg:px-20">
         <Link href="#top" className="brand" aria-label="Bird Travel home">
-          <img className="brand-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Untitled%20design%20%2816%29-eFNriiSkz2gep2lff5YzXra5wEOqpm.png" alt="" />
+          <img
+  key="bird-travel-logo-v2"
+  className="brand-logo"
+  src="/images/logo.png?v=2"
+  alt="Bird Travel logo"
+/>
         </Link>
         <nav className="desktop-nav hidden items-center gap-9 md:flex" aria-label="Main navigation">
           {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
