@@ -35,7 +35,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--background); }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; background: var(--background); }
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans), sans-serif; font-size: 15px; line-height: 1.5; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; }
@@ -44,22 +44,29 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .skip-link { position: fixed; top: 0.75rem; left: 0.75rem; z-index: 100; transform: translateY(-150%); background: var(--background); color: var(--navy); padding: 0.75rem 1rem; }
 .skip-link:focus { transform: translateY(0); }
-.site-header { position: relative; z-index: 20; background: var(--background); color: var(--navy); }
+.site-header { position: fixed; inset: 0 0 auto; z-index: 20; background: transparent; color: white; transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease; }
+.site-header.is-scrolled { background: var(--background); color: var(--navy); box-shadow: 0 6px 24px rgb(20 44 67 / 9%); }
 .header-inner { min-height: 78px; }
-.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--navy); }
+.brand { display: inline-flex; align-items: center; gap: 9px; padding: 4px 7px; border-radius: 4px; background: rgb(248 247 243 / 94%); color: var(--navy); }
 .brand-logo { display: block; width: 116px; height: auto; }
 .brand-logo-footer { width: 108px; padding: 3px 6px; background: var(--background); }
-.desktop-nav { font-size: 12px; color: #465461; }
+.desktop-nav { font-size: 12px; color: white; transition: color 240ms ease; }
+.site-header.is-scrolled .desktop-nav, .site-header.is-scrolled .header-phone { color: #465461; }
 .desktop-nav a, .site-footer nav a { transition: color 180ms ease; }
 .desktop-nav a:hover, .site-footer nav a:hover { color: var(--sand); }
-.header-phone { font-size: 12px; color: #56626c; }
-.header-cta { display: inline-flex; min-height: 39px; align-items: center; gap: 9px; background: var(--navy); padding: 0 15px; color: white; font-size: 11px; transition: background 180ms ease; }
-.header-cta:hover, .button-dark:hover { background: #29445c; }
-.menu-toggle { width: 40px; height: 40px; place-items: center; border: 1px solid var(--border); color: var(--navy); }
+.header-phone { font-size: 12px; color: white; }
+.header-cta { display: inline-flex; min-height: 39px; align-items: center; gap: 9px; border: 1px solid rgb(255 255 255 / 70%); background: transparent; padding: 0 15px; color: white; font-size: 11px; transition: background 180ms ease, color 180ms ease, border-color 180ms ease; }
+.header-cta:hover { border-color: white; background: white; color: var(--navy); }
+.site-header.is-scrolled .header-cta { border-color: var(--navy); background: var(--navy); color: white; }
+.site-header.is-scrolled .header-cta:hover, .button-dark:hover { background: #29445c; }
+.menu-toggle { width: 40px; height: 40px; place-items: center; border: 1px solid rgb(255 255 255 / 60%); background: rgb(13 33 51 / 18%); color: white; }
+.site-header.is-scrolled .menu-toggle { border-color: var(--border); background: transparent; color: var(--navy); }
 @media (max-width: 767px) { .menu-toggle { display: grid; } }
 
-.mobile-nav { border-top: 1px solid var(--border); padding: 10px 24px 18px; }
-.mobile-nav a { display: flex; min-height: 45px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); font-size: 13px; }
+.mobile-nav { border-top: 1px solid rgb(255 255 255 / 20%); background: rgb(13 33 51 / 96%); padding: 10px 24px 18px; color: white; }
+.site-header.is-scrolled .mobile-nav { border-color: var(--border); background: var(--background); color: var(--navy); }
+.mobile-nav a { display: flex; min-height: 45px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(255 255 255 / 20%); font-size: 13px; }
+.site-header.is-scrolled .mobile-nav a { border-color: var(--border); }
 
 .hero { min-height: 650px; background: var(--navy); color: white; }
 .hero-image { z-index: -2; }
@@ -68,8 +75,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .motion-reveal { opacity: 0; transform: translateY(26px); transition: opacity 850ms cubic-bezier(.2,.7,.2,1), transform 850ms cubic-bezier(.2,.7,.2,1); }
 .motion-reveal.motion-visible { opacity: 1; transform: translateY(0); }
 .hero.motion-reveal { transform: none; }
-.hero.motion-reveal .hero-inner > div { opacity: 0; transform: translateY(24px); transition: opacity 1000ms ease 180ms, transform 1000ms cubic-bezier(.2,.7,.2,1) 180ms; }
-.hero.motion-reveal.motion-visible .hero-inner > div { opacity: 1; transform: translateY(0); }
+.hero-inner > div { opacity: 0; transform: translateY(24px); transition: opacity 1000ms ease 180ms, transform 1000ms cubic-bezier(.2,.7,.2,1) 180ms; }
+.hero.video-ready .hero-inner > div { opacity: 1; transform: translateY(0); }
 .holiday-card.motion-reveal:nth-child(2), .reason-item.motion-reveal:nth-child(2) { transition-delay: 120ms; }
 .holiday-card.motion-reveal:nth-child(3), .reason-item.motion-reveal:nth-child(3) { transition-delay: 240ms; }
 @keyframes cinematic-drift { from { transform: scale(1.025) translate3d(0, 0, 0); } to { transform: scale(1.09) translate3d(-1%, -1%, 0); } }
@@ -124,6 +131,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .brand-footer { color: white; }
 .brand-footer .brand-mark { border-color: white; }
 
+@media (max-width: 380px) {
+  .header-inner { padding-left: 12px; padding-right: 12px; }
+  .brand-logo { width: 76px; }
+  .header-inner > div:last-child { gap: 8px; }
+  .header-cta { gap: 5px; padding-left: 10px; padding-right: 10px; font-size: 10px; }
+}
+
 @media (min-width: 768px) {
   .hero-scroll { left: 48px; }
   .hero-caption { right: 48px; }
@@ -135,4 +149,5 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
   .motion-reveal { opacity: 1; transform: none; }
+  .hero-inner > div { opacity: 1; transform: none; }
 }

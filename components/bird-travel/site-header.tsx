@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, Menu, X } from 'lucide-react'
 
 const links = [
@@ -12,10 +12,18 @@ const links = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const updateScrollState = () => setScrolled(window.scrollY > 24)
+    updateScrollState()
+    window.addEventListener('scroll', updateScrollState, { passive: true })
+    return () => window.removeEventListener('scroll', updateScrollState)
+  }, [])
 
   return (
-    <header className="site-header">
-      <div className="header-inner mx-auto flex max-w-[1440px] items-center justify-between px-6 md:px-12 lg:px-20">
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+      <div className="header-inner mx-auto flex max-w-[1440px] items-center justify-between px-3 md:px-12 lg:px-20">
         <Link href="#top" className="brand" aria-label="Bird Travel home">
           <img className="brand-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Untitled%20design%20%2816%29-eFNriiSkz2gep2lff5YzXra5wEOqpm.png" alt="" />
         </Link>
